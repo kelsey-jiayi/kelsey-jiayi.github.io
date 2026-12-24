@@ -1,162 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synechron Projects — Kelsey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&family=JetBrains+Mono:wght@300;400&display=swap"
-    rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/css/projects.css" />
-  <link rel="stylesheet" href="../assets/css/glass.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#93c9ee" />
+  <meta name="description" content="Projects by Kelsey (Jiayi Wang 王佳宜) at Synechron." />
+  <title>Synechron projects · Kelsey</title>
+  <link rel="preload" href="../assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/project.css" />
+  <script type="module" src="../assets/js/project.js"></script>
 </head>
-
-<body>
-
-  <nav>
-    <a href="../index.html" class="nav-back">← Back</a>
-    <span class="nav-wordmark">Kelsey</span>
-  </nav>
-
-  <header class="page-header">
-    <p class="header-kicker">Work experience · 02</p>
-    <h1 class="header-title">Synechron —<br /><em>Selected projects</em></h1>
-    <div class="header-meta-row">
-      <div class="header-meta-item">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Consultant & ML Engineer</span>
+<body style="--stock: var(--blue)">
+  <main>
+    <header class="opening">
+      <h1 class="name" aria-label="Synechron"><span aria-hidden="true">Synechron</span></h1>
+      <div class="foot">
+        <p class="lead">Three projects for clients in finance and real estate.</p>
+        <p class="role">Consultant &amp; ML Engineer<br />September 2024 to March 2026, Montreal</p>
+        <a class="press" href="../index.html#job-synechron">Back to my career</a>
       </div>
-      <div class="meta-divider"></div>
-      <div class="header-meta-item">
-        <span class="meta-label">Period</span>
-        <span class="meta-value">Sept 2024 — Mar 2026</span>
-      </div>
-      <div class="meta-divider"></div>
-      <div class="header-meta-item">
-        <span class="meta-label">Location</span>
-        <span class="meta-value">Montreal, Canada</span>
-      </div>
+    </header>
+
+    <div class="projects">
+      <article class="project">
+        <h2>trAIn</h2>
+        <p class="kind">Developer<br />Client: Aegon<br />AWS, full-stack</p>
+        <div class="words">
+          <p class="gist">AI Call Agent Trainer. Real-time AI platform simulating live customer calls for training call center agents.</p>
+          <ul>
+            <li>Agents speak to AI-powered personas — frustrated, calm, confused — and receive instant performance feedback across five dimensions: empathy, problem-solving, professionalism, de-escalation, and follow-through.</li>
+            <li>Reduced end-to-end response latency from ~15s to sub-3s via async processing and WebSocket streaming.</li>
+            <li>Built a 5-dimension LLM evaluation framework with custom prompt engineering and agent scoring.</li>
+            <li>Containerized with Docker; CI/CD via AWS CodePipeline + CodeBuild.</li>
+          </ul>
+        </div>
+        <p class="tools">FastAPI, React, WebSockets, AWS Transcribe, Amazon Bedrock, AWS Polly, Docker, Python</p>
+      </article>
+
+      <article class="project">
+        <h2>Launchpad</h2>
+        <p class="kind">ML Engineer<br />Client: Aegon<br />AWS, infrastructure</p>
+        <div class="words">
+          <p class="gist">AI Deployment Platform. Modular AWS-based platform for rapidly deploying AI solutions for enterprise clients.</p>
+          <ul>
+            <li>Designed around a multi-account architecture (Core, LOB, CI/CD) with centralized authentication and environment provisioning.</li>
+            <li>Documented Cognito authentication design across account tiers — Core requires Cognito; LOB and CI/CD use cross-account IAM roles.</li>
+            <li>Contributed to infrastructure provisioning templates and Active Directory integration for client onboarding.</li>
+          </ul>
+        </div>
+        <p class="tools">AWS Cognito, AWS EC2, IAM, AWS CodePipeline, Multi-account AWS</p>
+      </article>
+
+      <article class="project">
+        <h2>BuyProperly</h2>
+        <p class="kind">ML Engineer<br />Client: BuyProperly<br />ML, recommender system</p>
+        <div class="words">
+          <p class="gist">Investment Deal Recommender. ML recommendation system matching investors to alternative investment deals — real estate, private equity — based on risk profile, income, investment horizon, and behavioral signals.</p>
+          <ul>
+            <li>Built two recommendation pipelines plus a secondary model predicting investment likelihood.</li>
+            <li>Trained KMeans clustering to segment 607 investors into 5 risk tiers with continuous scores from centroid distances.</li>
+            <li>Built content-based filtering via deal similarity and collaborative filtering via matrix factorization on a 265×26 interaction matrix.</li>
+            <li>Handled cold-start with demographic-based user similarity for investors with no history.</li>
+            <li>Feature engineering from sparse data — 5,597 rows with up to 94% missingness on key columns.</li>
+          </ul>
+        </div>
+        <p class="tools">Python, scikit-learn, KMeans, Matrix factorization, Content-based filtering, Collaborative filtering, pandas</p>
+      </article>
     </div>
-  </header>
 
-  <main class="project-list">
-
-    <!-- Project 1 -->
-    <article class="project-card reveal">
-      <span class="project-index" aria-hidden="true">01</span>
-      <div class="card-header">
-        <div class="card-name-row">
-          <h2 class="card-name">trAIn — AI Call Agent Trainer</h2>
-          <span class="card-tag">AWS · Full-stack</span>
-        </div>
-        <p class="card-context">Developer &nbsp;·&nbsp; Client: Aegon</p>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">
-          Real-time AI platform simulating live customer calls for training call center agents.
-          Agents speak to AI-powered personas — frustrated, calm, confused — and receive instant
-          performance feedback across five dimensions: empathy, problem-solving, professionalism,
-          de-escalation, and follow-through.
-        </p>
-        <ul class="card-highlights">
-          <li>Reduced end-to-end response latency from ~15s to sub-3s via async processing and WebSocket streaming.</li>
-          <li>Built a 5-dimension LLM evaluation framework with custom prompt engineering and agent scoring.</li>
-          <li>Containerized with Docker; CI/CD via AWS CodePipeline + CodeBuild.</li>
-        </ul>
-      </div>
-      <div class="card-stack">
-        <span class="stack-pill">FastAPI</span>
-        <span class="stack-pill">React</span>
-        <span class="stack-pill">WebSockets</span>
-        <span class="stack-pill">AWS Transcribe</span>
-        <span class="stack-pill">Amazon Bedrock</span>
-        <span class="stack-pill">AWS Polly</span>
-        <span class="stack-pill">Docker</span>
-        <span class="stack-pill">Python</span>
-      </div>
-    </article>
-
-    <!-- Project 2 -->
-    <article class="project-card reveal">
-      <span class="project-index" aria-hidden="true">02</span>
-      <div class="card-header">
-        <div class="card-name-row">
-          <h2 class="card-name">Launchpad — AI Deployment Platform</h2>
-          <span class="card-tag">AWS · Infrastructure</span>
-        </div>
-        <p class="card-context">ML Engineer &nbsp;·&nbsp; Client: Aegon</p>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">
-          Modular AWS-based platform for rapidly deploying AI solutions for enterprise clients.
-          Designed around a multi-account architecture (Core, LOB, CI/CD) with centralized
-          authentication and environment provisioning.
-        </p>
-        <ul class="card-highlights">
-          <li>Documented Cognito authentication design across account tiers — Core requires Cognito; LOB and CI/CD use
-            cross-account IAM roles.</li>
-          <li>Contributed to infrastructure provisioning templates and Active Directory integration for client
-            onboarding.</li>
-        </ul>
-      </div>
-      <div class="card-stack">
-        <span class="stack-pill">AWS Cognito</span>
-        <span class="stack-pill">AWS EC2</span>
-        <span class="stack-pill">IAM</span>
-        <span class="stack-pill">AWS CodePipeline</span>
-        <span class="stack-pill">Multi-account AWS</span>
-      </div>
-    </article>
-
-    <!-- Project 3 -->
-    <article class="project-card reveal">
-      <span class="project-index" aria-hidden="true">03</span>
-      <div class="card-header">
-        <div class="card-name-row">
-          <h2 class="card-name">BuyProperly — Investment Deal Recommender</h2>
-          <span class="card-tag">ML · Recommender System</span>
-        </div>
-        <p class="card-context">ML Engineer &nbsp;·&nbsp; Client: BuyProperly</p>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">
-          ML recommendation system matching investors to alternative investment deals — real estate,
-          private equity — based on risk profile, income, investment horizon, and behavioral signals.
-          Built two recommendation pipelines plus a secondary model predicting investment likelihood.
-        </p>
-        <ul class="card-highlights">
-          <li>Trained KMeans clustering to segment 607 investors into 5 risk tiers with continuous scores from centroid
-            distances.</li>
-          <li>Built content-based filtering via deal similarity and collaborative filtering via matrix factorization on
-            a 265×26 interaction matrix.</li>
-          <li>Handled cold-start with demographic-based user similarity for investors with no history.</li>
-          <li>Feature engineering from sparse data — 5,597 rows with up to 94% missingness on key columns.</li>
-        </ul>
-      </div>
-      <div class="card-stack">
-        <span class="stack-pill">Python</span>
-        <span class="stack-pill">scikit-learn</span>
-        <span class="stack-pill">KMeans</span>
-        <span class="stack-pill">Matrix factorization</span>
-        <span class="stack-pill">Content-based filtering</span>
-        <span class="stack-pill">Collaborative filtering</span>
-        <span class="stack-pill">pandas</span>
-      </div>
-    </article>
-
+    <footer class="ending">
+      <a class="press" href="../index.html#job-synechron">Back to my career</a>
+      <a href="plus.html">See the Plus projects</a>
+    </footer>
   </main>
-
-  <footer>
-    <span class="footer-left">Kelsey · 王佳宜</span>
-    <a href="../index.html" class="footer-back">← Back to home</a>
-  </footer>
-
-  <script src="../assets/js/reveal.js" defer></script>
-
 </body>
-
 </html>

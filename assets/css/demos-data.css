@@ -1,0 +1,270 @@
+/* Demos that draw data: usage, data sources, segments and data fusion.
+   Loaded after demos.css, which holds the shared demo styles. */
+
+/* ── Usage ── */
+.tiles { display: flex; flex-wrap: wrap; gap: 0.8rem 2.6rem; margin-bottom: 1.2rem; }
+
+.tile span { display: block; font-size: 0.9375rem; }
+
+.tile strong { font-size: 3rem; }
+
+.legend { display: flex; gap: 1.2rem; margin-bottom: 0.9rem; font-size: 0.9375rem; }
+
+.key::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; }
+
+.key-client::before, .bar-client { background: var(--client); }
+
+.key-internal::before, .bar-internal { background: var(--internal); }
+
+.clients-only .key-internal { opacity: 0.4; }
+
+.chart { position: relative; height: 190px; margin-bottom: 1.5rem; padding-left: 1.8rem; }
+
+.rule { position: absolute; right: 0; left: 1.8rem; height: 1px; background: var(--rule); }
+
+.rule i { position: absolute; right: 100%; margin-right: 0.5rem; transform: translateY(-50%); }
+
+.columns { position: relative; display: flex; height: 100%; }
+
+.column {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bar { width: min(70%, 34px); transition: height 0.6s cubic-bezier(0.3, 0.9, 0.3, 1); }
+
+.bar-internal { margin-bottom: 2px; }
+
+.week { position: absolute; top: 100%; padding-top: 0.35rem; }
+
+.axis-label { margin: 0 0 1rem; text-align: center; }
+
+.tip {
+  position: absolute;
+  top: -0.6rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tip em, .tip span { display: block; font-style: normal; }
+
+.tip b, .groups b, .rank strong, .fusion-row strong { font-weight: 900; }
+
+.data-table { margin-top: 0.9rem; font-size: 0.9375rem; }
+
+.data-table summary { width: fit-content; cursor: pointer; }
+
+.data-table table { margin-top: 0.7rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+.data-table th, .data-table td {
+  padding: 0.2rem 1.6rem 0.2rem 0;
+  font-weight: 400;
+  text-align: left;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── Data sources ── */
+.sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.8rem; margin-bottom: 1.1rem; }
+
+.slider span { display: flex; justify-content: space-between; font-size: 0.9375rem; }
+
+.slider input { width: 100%; height: 1.8rem; accent-color: var(--ink); cursor: pointer; }
+
+.switch { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 1.1rem; font-size: 1rem; cursor: pointer; }
+
+.switch input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.switch input:checked { background: var(--ink); }
+
+.switch input:checked::after { content: '✓'; color: var(--white); font-weight: 900; line-height: 1; }
+
+.ranking { --row: 4rem; position: relative; height: calc(var(--row) * 5); margin-bottom: 1rem; list-style: none; }
+
+.rank {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: 1rem;
+  height: var(--row);
+  border-top: 2px solid var(--ink);
+  transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.rank-name { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+
+.rank-name small { display: block; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; }
+
+/* The best source is solid, the others are hatched, and one that breaks the rule is only an outline. */
+.rank-track { display: block; height: 1.1rem; overflow: hidden; }
+
+.rank-track i { display: block; height: 100%; background: var(--hatch); border: 2px solid var(--ink); transition: width 0.5s; }
+
+.rank.lead .rank-track i { background: var(--ink); }
+
+.rank.out .rank-track i { background: none; }
+
+.rank.out .rank-name small { color: var(--stop); }
+
+.rank strong { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ── Segments ── */
+.plot-box { position: relative; padding: 1.7rem 0; }
+
+.plot { display: block; width: 100%; height: 320px; border: 2px solid var(--ink); }
+
+.plot > circle { stroke: var(--white); stroke-width: 1; }
+
+.badge { transition: transform 0.28s ease-out; }
+
+.badge circle { fill: var(--white); stroke-width: 2.5; }
+
+.badge text { font-size: 14px; font-weight: 900; fill: var(--ink); }
+
+.axis { position: absolute; }
+
+.axis-top { top: 0.3rem; left: 50%; transform: translateX(-50%); }
+
+.axis-bottom { bottom: 0.3rem; left: 50%; transform: translateX(-50%); }
+
+.axis-left { bottom: 0.3rem; left: 0; }
+
+.axis-right { right: 0; bottom: 0.3rem; }
+
+.groups-foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.8rem; margin-top: 0.8rem; }
+
+.groups { min-height: 8.4rem; font-size: 1rem; line-height: 1.85; list-style: none; }
+
+.groups i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.55rem; border-radius: 50%; }
+
+.repeat .rank-track { margin: 0.5rem 0 0.8rem; }
+
+.fusion-row .rank-track, .repeat .rank-track { box-shadow: inset 0 0 0 2px var(--ink); }
+
+.fusion-row .rank-track i, .repeat .rank-track i { background: var(--ink); border: 0; }
+
+/* ── Data fusion ── */
+.fusion-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.fusion-axes { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+
+.fusion-plot { display: block; width: 100%; border: 2px solid var(--ink); cursor: pointer; }
+
+.fusion-plot .hidden { display: none; }
+
+.person path { fill: #fff; transition: fill 0.4s; }
+
+.person.filled path { fill: var(--blank); }
+
+.person.eats .eat { fill: var(--client); }
+
+.person.cooks .cook { fill: var(--internal); }
+
+.person circle { fill: none; stroke: var(--ink); stroke-width: 0.8; }
+
+.person.filled circle { stroke: none; }
+
+.person.respondent circle { stroke: var(--ink); stroke-width: 1.4; }
+
+.person.flagged circle { stroke: var(--stop); stroke-width: 1.2; stroke-dasharray: 2 1.6; }
+
+.match { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.match.donor { stroke-width: 1.8; stroke-dasharray: none; }
+
+.chosen { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+
+.fusion-legend { flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.7rem 0 0; }
+
+.half::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.08rem;
+  border-radius: 50%;
+}
+
+.half-eat::before { background: linear-gradient(90deg, var(--client) 50%, var(--blank) 50%); }
+
+.half-cook::before { background: linear-gradient(90deg, var(--blank) 50%, var(--internal) 50%); }
+
+.half-no::before { background: var(--blank); }
+
+.half-none::before { border: 1.5px dashed var(--stop); }
+
+.fusion-story { min-height: 7.4rem; margin-bottom: 0.7rem; font-size: 1rem; line-height: 1.55; }
+
+.fusion-rows { margin-top: 1.3rem; }
+
+.fusion-row { margin-bottom: 0.9rem; }
+
+.fusion-row p {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.fusion-row strong { font-size: 1.05rem; }
+
+.fusion-row small { display: block; margin-top: 0.25rem; font-size: 0.9375rem; }
+
+.fusion-row .rank-track { position: relative; overflow: visible; }
+
+/* What the real survey found, to compare with. */
+.fusion-row .rank-track b { position: absolute; top: -0.2rem; bottom: -0.2rem; width: 4px; background: var(--internal); }
+
+/* ── Narrow screens ── */
+@media (max-width: 700px) {
+  .groups-foot, .fusion-stage { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+
+  .sliders { grid-template-columns: 1fr; gap: 0.5rem; }
+
+  .ranking { --row: 5.2rem; }
+
+  .rank { grid-template-columns: minmax(0, 1fr) 2.6rem; align-content: center; gap: 0.35rem 1rem; }
+
+  .rank strong { align-self: start; }
+
+  .rank .rank-track { grid-row: 2; grid-column: 1 / -1; }
+
+  .plot { height: 270px; }
+
+  .axis-bottom { display: none; }
+
+  .groups { min-height: 0; }
+
+  .fusion-plot { max-width: 340px; }
+
+  .data-table summary { padding: 0.6rem 0; }
+}

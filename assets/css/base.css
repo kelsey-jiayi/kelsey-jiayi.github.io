@@ -1,0 +1,125 @@
+/* Shared by every page. A photocopied flyer: the colour comes from the paper and the ink is
+   always black. Nothing fades, so the glass ring can redraw the page exactly as it is. */
+@font-face {
+  font-family: 'Anybody';
+  src: url('../fonts/anybody.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: block;
+}
+
+:root {
+  --ink: #131210;
+  --pink: #ff9db0;
+  --yellow: #f8dd45;
+  --green: #8fd6a8;
+  --blue: #93c9ee;
+  --orange: #ffa947;
+  --white: #fbfaf6;
+  --edge: clamp(1rem, 2.2vw, 2rem);
+  /* The narrow column on the left that every page shares. */
+  --side: clamp(9.5rem, 17vw, 15rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.0625rem/1.5 'Anybody', 'Arial Black', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Copier dirt: dark specks on the paper, missing toner in the ink. */
+body.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--grain) 0 0 / 640px 640px;
+  pointer-events: none;
+}
+
+[hidden] { display: none !important; }
+
+a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+.press {
+  display: inline-block;
+  padding: 1rem 1.4rem;
+  background: var(--ink);
+  color: var(--stock);
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-stretch: 112.5%;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.plain {
+  padding: 0.7rem 0;
+  font-weight: 800;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+/* ── The big stretching name at the top of every page ── */
+.opening {
+  padding: var(--edge);
+  overflow: hidden;
+  background: var(--stock);
+}
+
+.name {
+  position: relative;
+  font-weight: 900;
+  font-size: 14vw;
+  line-height: 1;
+}
+
+/* The plain name shows until the big letters have been measured. */
+.name.set > span:not(.letter), .name:not(.set) > .letter { display: none; }
+
+.letter {
+  position: absolute;
+  display: block;
+  line-height: 1;
+  white-space: pre;
+  transform-origin: 0 0;
+  pointer-events: none; /* their boxes are taller than the ink and reach over the links */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.foot .lead {
+  font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+  font-weight: 800;
+  font-stretch: 87.5%;
+  line-height: 1.12;
+}
+
+.ring { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; }

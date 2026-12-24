@@ -1,215 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f1eef2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff9db0" />
   <meta name="description"
     content="Kelsey (Jiayi Wang 王佳宜) — Data Scientist at Plus Company. M.Sc. McGill University. AI Fairness researcher." />
   <title>Kelsey · 王佳宜</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400&display=swap"
-    rel="stylesheet" />
-
+  <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/glass.css" />
-  <link rel="stylesheet" href="assets/css/intro.css" />
-  <script>
-    // Set up the intro layout before first paint; fall back to the plain intro
-    // if the scene has not started within 5 seconds.
-    if ('WebGLRenderingContext' in window) {
-      document.documentElement.classList.add('gl');
-      setTimeout(function () {
-        var root = document.documentElement;
-        if (!root.classList.contains('gl-ready')) root.classList.remove('gl');
-      }, 5000);
-    }
-  </script>
-  <script type="module" src="assets/js/intro.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
 </head>
-
-<body class="has-intro">
-
-  <nav>
-    <span class="nav-wordmark">Kelsey</span>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <header class="intro" id="top">
-    <div class="intro-stage">
-      <canvas class="intro-canvas" aria-hidden="true"></canvas>
-      <p class="intro-kicker">Data Scientist · AI Fairness · Montreal</p>
-      <h1 class="intro-name">Kelsey</h1>
-      <p class="intro-name-zh">王佳宜</p>
-      <p class="intro-statement">
-        Data Scientist at <em>Plus Company</em>. M.Sc. from McGill University.
-        <small>Mila · AI Fairness · Montreal</small>
-      </p>
-      <p class="intro-hint" aria-hidden="true">Scroll</p>
-    </div>
-  </header>
-
-  <main class="page">
-
-    <section class="block" id="about">
-      <span class="block-number" aria-hidden="true">01</span>
-      <div class="block-header">
-        <span class="block-label">01</span>
-        <h2 class="block-title">About <em>me</em></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>Originally from <strong>Xi'an, China</strong> — I moved to Montreal for university, completing a B.S. in
-            Mathematics and an M.Sc. in Mathematics & Statistics at McGill, researching deep learning and AI fairness at
-            the Oberman Lab.</p>
-          <p>I now build LLM-powered data products and large-scale data pipelines at Plus Company, after building RAG
-            pipelines and agentic AI workflows for financial services clients at Synechron.</p>
-        </div>
-        <div>
-          <div class="tag-row">
-            <span class="tag tag-coral">RAG Pipelines</span>
-            <span class="tag tag-violet">AI Fairness</span>
-            <span class="tag tag-sage">Deep Learning</span>
-            <span class="tag tag-amber">Agentic AI</span>
-            <span class="tag tag-sky">Optimization</span>
-            <span class="tag tag-rose">PyTorch</span>
-          </div>
+<body>
+  <main>
+    <section class="opening" id="top">
+      <h1 class="name" aria-label="Kelsey"><span aria-hidden="true">Kelsey</span></h1>
+      <div class="foot">
+        <p class="lead">Data scientist in Montreal, now at Plus Company.</p>
+        <p class="hanzi" lang="zh-Hans">王佳宜</p>
+        <div class="actions">
+          <a class="press" href="#career">See my career</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </div>
       </div>
     </section>
 
-    <section class="block" id="work">
-      <span class="block-number" aria-hidden="true">02</span>
-      <div class="block-header">
-        <span class="block-label">02</span>
-        <h2 class="block-title">Work <em>experience</em></h2>
+    <section class="career" id="career">
+      <div class="career-head">
+        <h2>My career in 16 squares</h2>
+        <p>Each square is four months, from September 2021 to now. Press a black one to see that job.</p>
       </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-meta">
-            <p class="tl-date">Mar 2026 — Present</p>
-            <p class="tl-org">Plus Company</p>
-            <p class="tl-location">Montreal, Canada</p>
-          </div>
-          <div class="tl-content">
-            <p class="tl-role">Data Scientist &nbsp;·&nbsp; <a href="projects/plus.html" style="color:var(--accent);text-underline-offset:3px;">View projects ↗</a></p>
-            <ul class="tl-desc">
-              <li>Build LLM-powered audience persona products on top of large-scale synthetic population data.</li>
-              <li>Develop and ship data pipelines and services on Google Cloud, from modelling through to release.</li>
-              <li>Lead data-quality checks and validation for new market launches.</li>
-            </ul>
-          </div>
+
+      <div class="timeline"></div>
+
+      <div class="jobs">
+        <div class="jobs-note" hidden>
+          <button type="button" class="plain" data-spread>Show all five jobs</button>
         </div>
-        <div class="tl-item">
-          <div class="tl-meta">
-            <p class="tl-date">Sept 2024 — Mar 2026</p>
-            <p class="tl-org">Synechron</p>
-            <p class="tl-location">Montreal, Canada</p>
-          </div>
-          <div class="tl-content">
-            <p class="tl-role">Consultant & ML Engineer &nbsp;·&nbsp; <a href="projects/synechron.html" style="color:var(--accent);text-underline-offset:3px;">View projects ↗</a></p>
-            <ul class="tl-desc">
-              <li>Built reusable RAG pipelines and agentic AI workflows, standardizing ML patterns across financial
-                services projects.</li>
-              <li>Architected an AI-powered call center training platform — cut ML inference from 15s to under 3s.</li>
+        <div class="pile">
+          <article class="sheet" id="job-plus" style="--stock: var(--green)">
+            <h3>Plus Company</h3>
+            <p class="role">Data Scientist<br />March 2026 to now, Montreal</p>
+            <ul>
+              <li>Build LLM-powered audience personas on a large synthetic population, and bring new national markets from raw data to release.</li>
+              <li>Design the systems around them: persona automation, usage analytics and data-source evaluation.</li>
+              <li>Research audience segmentation and data fusion with deep clustering and statistical matching.</li>
+            </ul>
+            <p><a href="projects/plus.html">See the Plus projects</a></p>
+          </article>
+          <article class="sheet" id="job-synechron" style="--stock: var(--blue)">
+            <h3>Synechron</h3>
+            <p class="role">Consultant &amp; ML Engineer<br />September 2024 to March 2026, Montreal</p>
+            <ul>
+              <li>Built reusable RAG pipelines and agentic AI workflows, standardizing ML patterns across financial services projects.</li>
+              <li>Architected an AI-powered call center training platform, cutting ML inference from 15s to under 3s.</li>
               <li>Contributed to RFP responses covering AI governance, regulatory compliance, and bias mitigation.</li>
             </ul>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-meta">
-            <p class="tl-date">Jan 2024 — Aug 2024</p>
-            <p class="tl-org">D-BOX Technologies</p>
-            <p class="tl-location">Longueuil, Canada</p>
-          </div>
-          <div class="tl-content">
-            <p class="tl-role">Deep Learning Intern</p>
-            <ul class="tl-desc">
+            <p><a href="projects/synechron.html">See the Synechron projects</a></p>
+          </article>
+          <article class="sheet" id="job-dbox" style="--stock: var(--orange)">
+            <h3>D-BOX</h3>
+            <p class="role">Deep Learning Intern<br />January to August 2024, Longueuil</p>
+            <ul>
               <li>Trained and fine-tuned multimodal models (PyTorch) for video and audio event detection.</li>
               <li>Developed preprocessing pipelines for large-scale vision and audio datasets.</li>
             </ul>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-meta">
-            <p class="tl-date">May 2022 — Dec 2022</p>
-            <p class="tl-org">Lambdanalytique</p>
-            <p class="tl-location">Montreal, Canada</p>
-          </div>
-          <div class="tl-content">
-            <p class="tl-role">Data Science Intern</p>
-            <ul class="tl-desc">
-              <li>Built an image preprocessing pipeline (Docker, CNN, ResNet) — 80% reduction in processing time.</li>
+          </article>
+          <article class="sheet" id="job-lambda" style="--stock: var(--white)">
+            <h3>Lambdanalytique</h3>
+            <p class="role">Data Science Intern<br />May to December 2022, Montreal</p>
+            <ul>
+              <li>Built an image preprocessing pipeline (Docker, CNN, ResNet) with an 80% reduction in processing time.</li>
               <li>Developed a genetic algorithm optimization pipeline for game development.</li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="research">
-      <span class="block-number" aria-hidden="true">03</span>
-      <div class="block-header">
-        <span class="block-label">03</span>
-        <h2 class="block-title">Research & <em>publications</em></h2>
-      </div>
-      <div class="timeline" style="margin-bottom: 3rem;">
-        <div class="tl-item">
-          <div class="tl-meta">
-            <p class="tl-date">Sept 2021 — Jan 2024</p>
-            <p class="tl-org">Oberman Lab, McGill · Mila</p>
-            <p class="tl-location">Montreal, Canada</p>
-          </div>
-          <div class="tl-content">
-            <p class="tl-role">M.Sc. Researcher</p>
-            <ul class="tl-desc">
-              <li>Thesis on AI fairness — bias and equity in overparameterized deep learning models.</li>
+          </article>
+          <article class="sheet" id="job-mcgill" style="--stock: var(--pink)">
+            <h3>McGill, Mila</h3>
+            <p class="role">M.Sc. Researcher, Oberman Lab<br />September 2021 to January 2024, Montreal</p>
+            <ul>
+              <li>Thesis on AI fairness: bias and equity in overparameterized deep learning models.</li>
               <li>Reviewer for ICML and NeurIPS workshops on Algorithmic Fairness.</li>
-              <li>NSERC Master's Scholarship ($17,500) · MITACS Scholarship ($15,000) · Grad Excellence Award.</li>
+              <li>Co-author of a paper at the OPT Workshop, NeurIPS 2023.</li>
             </ul>
-          </div>
+            <p><a href="https://openreview.net/forum?id=tvh3tq8zj9" target="_blank" rel="noopener">Read the Adagrad paper</a></p>
+          </article>
         </div>
       </div>
-      <div class="pub-item">
-        <p class="pub-title"><a href="https://openreview.net/forum?id=tvh3tq8zj9" target="_blank" rel="noopener">Adagrad Promotes Diffuse Solutions In Overparameterized Regimes ↗</a></p>
-        <p class="pub-meta">A. Rambidis, J. Wang &nbsp;·&nbsp; OPT Workshop at NeurIPS 2023</p>
-        <p class="pub-desc">Theoretical and empirical study showing that Adagrad promotes more diffuse solutions in
-          over-parameterized settings, offering potential advantages for deep learning optimization.</p>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Xi’an to Montreal</h2>
+      <ul class="skills">
+        <li>RAG pipelines</li>
+        <li>Agentic AI</li>
+        <li>Deep learning</li>
+        <li>AI fairness</li>
+        <li>Optimization</li>
+        <li>PyTorch</li>
+      </ul>
+      <div class="story">
+        <p>Originally from Xi’an, China, I moved to Montreal for university, completing a B.S. in Mathematics and an M.Sc. in Mathematics &amp; Statistics at McGill, researching deep learning and AI fairness at the Oberman Lab.</p>
+        <p>I now build LLM-powered data products and large-scale data pipelines at Plus Company, after building RAG pipelines and agentic AI workflows for financial services clients at Synechron.</p>
       </div>
     </section>
 
-    <section class="block" id="contact">
-      <span class="block-number" aria-hidden="true">04</span>
-      <div class="block-header">
-        <span class="block-label">04</span>
-        <h2 class="block-title">Get in <em>touch</em></h2>
-      </div>
-      <p style="font-size:1.05rem; line-height:1.8; color:var(--text-mid); max-width:440px;">
-        Always happy to connect — whether it's research, collaborations, or just a good conversation.
-      </p>
-      <div class="contact-row">
-        <a href="https://www.linkedin.com/in/kelsey-jiayi-wang/" class="btn btn-primary">↗ LinkedIn</a>
-        <a href="https://www.instagram.com/kelseybiubiubiu/" class="btn btn-primary">↗ Instagram</a>
-      </div>
+    <section class="research" id="research">
+      <h2>Research</h2>
+      <p class="label">Paper</p>
+      <article class="paper">
+        <h3><a href="https://openreview.net/forum?id=tvh3tq8zj9" target="_blank" rel="noopener">Adagrad Promotes Diffuse Solutions In Overparameterized Regimes</a></h3>
+        <p class="label">A. Rambidis, J. Wang<br />OPT Workshop at NeurIPS 2023</p>
+        <p>Theoretical and empirical study showing that Adagrad promotes more diffuse solutions in over-parameterized settings, offering potential advantages for deep learning optimization.</p>
+      </article>
+      <p class="label">Awards</p>
+      <ul class="awards">
+        <li><span>NSERC Master’s Scholarship</span> <span>$17,500</span></li>
+        <li><span>MITACS Scholarship</span> <span>$15,000</span></li>
+        <li><span>Grad Excellence Award</span></li>
+      </ul>
     </section>
 
+    <section class="contact" id="contact">
+      <h2 class="name" aria-label="Say hi"><span aria-hidden="true">Say hi</span></h2>
+      <div class="foot">
+        <p class="lead">Always happy to connect, whether it’s research, collaborations, or just a good conversation.</p>
+        <div class="actions">
+          <a class="press" href="https://www.linkedin.com/in/kelsey-jiayi-wang/">LinkedIn</a>
+          <a class="press" href="https://www.instagram.com/kelseybiubiubiu/">Instagram</a>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <footer>
-    <span class="footer-left">Kelsey · 王佳宜</span>
-    <span class="footer-right">Montreal · 2026</span>
-  </footer>
-
-  <script src="assets/js/reveal.js" defer></script>
-
 </body>
-
 </html>

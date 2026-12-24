@@ -1,0 +1,95 @@
+/* A page of projects from one job, printed on that job's paper. Loaded after base.css. */
+body { --paper: var(--stock); }
+
+.opening {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1.6rem;
+  height: clamp(26rem, 66svh, 44rem);
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 1.4rem clamp(1.6rem, 4.5vw, 5rem);
+}
+
+.foot .lead { max-width: 17em; }
+
+.role, .kind { font-weight: 800; font-stretch: 87.5%; line-height: 1.35; }
+
+.projects { padding: 0 var(--edge); background: var(--stock); }
+
+.project {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem 0;
+  padding: clamp(4rem, 8vw, 7.5rem) 0 0;
+}
+
+h2 {
+  grid-column: 1 / -1;
+  max-width: 13em;
+  font-size: clamp(3rem, 8.2vw, 8rem);
+  font-weight: 900;
+  font-stretch: 50%;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.kind, .tools { padding-right: 2rem; }
+
+.words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 1.5rem 3rem;
+}
+
+.gist { font-size: clamp(1.3rem, 1.75vw, 1.6rem); font-weight: 800; font-stretch: 87.5%; line-height: 1.25; }
+
+.words ul { max-width: 38rem; list-style: none; }
+
+.words li + li { margin-top: 0.9rem; }
+
+/* Beside the demo on wide screens, below it on phones. */
+.tools { grid-column: 1; grid-row: 3; font-size: 1rem; }
+
+.project .demo { grid-column: 2; grid-row: 3; }
+
+.project:not(:has(.demo)) .tools { grid-column: 2; }
+
+.ending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2rem;
+  padding: clamp(4rem, 8vw, 7rem) var(--edge) clamp(3rem, 6vw, 5rem) calc(var(--edge) + var(--side));
+  background: var(--stock);
+}
+
+@media (max-width: 1100px) {
+  .words { grid-template-columns: minmax(0, 1fr); }
+
+  .foot { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .foot .lead { grid-column: 1 / -1; max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .opening { height: 88svh; }
+
+  .foot, .project { grid-template-columns: minmax(0, 1fr); }
+
+  .foot .press { justify-self: start; }
+
+  .project { gap: 1.4rem; }
+
+  .project .demo, .project .tools, .project:not(:has(.demo)) .tools { grid-column: 1; grid-row: auto; }
+
+  .kind, .tools { padding-right: 0; }
+
+  .ending { padding-left: var(--edge); }
+}
