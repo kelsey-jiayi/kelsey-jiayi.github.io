@@ -21,6 +21,9 @@ const names = titles.map((title) => {
   const name = createName(title, () => changed());
   mirror.add(title.parentElement, { skip: [title] });
   changed = mirror.add(title, { paint: name.paint }).refresh;
+  // Before the page is first shown, then whenever the space changes, such as when the font arrives.
+  name.layout();
+  new ResizeObserver(() => name.layout()).observe(title);
   if (!still) {
     const lean = (event) => name.lean(event.clientX, event.clientY);
     title.addEventListener('pointermove', lean);
@@ -32,7 +35,6 @@ const names = titles.map((title) => {
 // Call once the page has told the mirror about its other parts.
 export async function startRing() {
   await loadWidths().catch(() => {});
-  names.forEach((name) => name.remeasure());
   let ring = null;
   try {
     ring = createRing({ mirror, names: titles, resting: names[0].middle, still });

@@ -9,7 +9,13 @@
   <link rel="preload" href="../assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/project.css" />
-  <script type="module" src="../assets/js/project.js"></script>
+  <link rel="modulepreload" href="../assets/js/base.js" />
+  <link rel="modulepreload" href="../assets/js/name.js" />
+  <link rel="modulepreload" href="../assets/js/letters.js" />
+  <link rel="modulepreload" href="../assets/js/widths.js" />
+  <link rel="modulepreload" href="../assets/js/mirror.js" />
+  <link rel="modulepreload" href="../assets/js/ring.js" />
+  <script type="module" blocking="render" src="../assets/js/project.js"></script>
 </head>
 <body style="--stock: var(--blue)">
   <main>

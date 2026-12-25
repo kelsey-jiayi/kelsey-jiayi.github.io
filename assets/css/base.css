@@ -101,8 +101,11 @@ button {
   line-height: 1;
 }
 
-/* The plain name shows until the big letters have been measured. */
-.name.set > span:not(.letter), .name:not(.set) > .letter { display: none; }
+/* The plain name is only for visitors whose scripts never arrive, so it stays out of sight
+   for the first few seconds. Everyone else goes straight to the big letters. */
+.name:not(.set) > span { animation: unhide 0s 5s backwards; }
+@keyframes unhide { from { visibility: hidden; } }
+.name.set > span:not(.letter) { display: none; }
 
 .letter {
   position: absolute;
